@@ -11,7 +11,7 @@ import {
 } from "chart.js";
 import { Line } from "vue-chartjs";
 import { pointCostCategories } from "../../data/point-cost/config";
-import type { PointCostAmountKey, PointCostCategory, PointCostDay } from "../../types/point-cost";
+import type { PointCostAmountKey, PointCostDay } from "../../types/point-cost";
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Tooltip);
 
@@ -19,7 +19,7 @@ const props = defineProps<{
   pointCostDays: PointCostDay[];
 }>();
 
-const pointCostLineOptions: PointCostCategory[] = [
+const pointCostLineOptions: { key: PointCostAmountKey; name: string; color: string }[] = [
   { key: "totalAmount", name: "每日總支出點數", color: "#F28C28" },
   ...pointCostCategories,
 ];

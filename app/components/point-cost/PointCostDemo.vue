@@ -3,9 +3,8 @@ import dayjs from "dayjs";
 import DataTable from "./DataTable.vue";
 import DoughnutChart from "./DoughnutChart.vue";
 import LineChart from "./LineChart.vue";
-import { makeMockPointCosts } from "../../data/point-cost/mock";
 import { summarizePointCosts } from "../../utils/point-cost/summarize";
-import type { PointCostDateRange } from "../../types/point-cost";
+import type { PointCostDateRange, PointCostRawDay } from "../../types/point-cost";
 
 const pointCostDateOptions = ["最近7天", "最近30天", "最近90天", "最近180天", "自訂"] as const;
 const pointCostToday = useState<string>("point-cost-today", () => dayjs().format("YYYY-MM-DD"));
@@ -35,19 +34,37 @@ const pointCostSelectDate = (option: (typeof pointCostDateOptions)[number]) => {
   pointCostSelectedDate.value = option;
 };
 
-const pointCostMockDays = computed(() => makeMockPointCosts(pointCostToday.value));
-const pointCostSummary = computed(() => summarizePointCosts(pointCostMockDays.value, pointCostDateRange.value));
-const pointCostMockStart = computed(() => dayjs(pointCostToday.value).subtract(179, "day").format("YYYY-MM-DD"));
+const pointCostDateError = computed(() => {
+  const { startDate, endDate } = pointCostDateRange.value;
+  const validDate = (date: string) => /^\d{4}-\d{2}-\d{2}$/.test(date) && dayjs(date).format("YYYY-MM-DD") === date;
+  if (!validDate(startDate) || !validDate(endDate) || startDate > endDate) {
+    return "請選擇有效的日期區間，開始日期不可晚於結束日期。";
+  }
+  if (dayjs(endDate).diff(dayjs(startDate), "day") >= 1000) {
+    return "日期區間最多可選 1000 天。";
+  }
+  return "";
+});
+const pointCostValidRange = computed(() => !pointCostDateError.value);
+const { data: pointCostApiDays, status: pointCostFetchStatus, error: pointCostFetchError } = await useFetch<PointCostRawDay[]>("/api/point-cost", {
+  query: pointCostDateRange,
+  enabled: pointCostValidRange,
+  default: () => [],
+});
+const pointCostDays = computed(() =>
+  pointCostValidRange.value && pointCostFetchStatus.value === "success" ? pointCostApiDays.value ?? [] : []
+);
+const pointCostSummary = computed(() => summarizePointCosts(pointCostDays.value, pointCostDateRange.value));
 const pointCostDateLabel = computed(() =>
   `${pointCostDateRange.value.startDate.replaceAll("-", "/") || "—"}–${pointCostDateRange.value.endDate.replaceAll("-", "/") || "—"}`
 );
 const pointCostDateNote = computed(() => {
-  const { startDate, endDate } = pointCostDateRange.value;
-  if (!startDate || !endDate || startDate > endDate || !dayjs(startDate).isValid() || !dayjs(endDate).isValid()) {
-    return "請選擇有效的日期區間，開始日期不可晚於結束日期。";
-  }
+  if (pointCostDateError.value) return pointCostDateError.value;
+  if (pointCostFetchStatus.value === "pending" || pointCostFetchStatus.value === "idle") return "資料載入中…";
+  if (pointCostFetchError.value) return "資料載入失敗，請稍後再試。";
   if (!pointCostSummary.value.rows.length) return "所選日期沒有資料。";
-  if (startDate < pointCostMockStart.value || endDate > pointCostToday.value) {
+  const { startDate, endDate } = pointCostDateRange.value;
+  if (pointCostSummary.value.rows.length < dayjs(endDate).diff(dayjs(startDate), "day") + 1) {
     return "部分日期沒有資料。";
   }
   return "";

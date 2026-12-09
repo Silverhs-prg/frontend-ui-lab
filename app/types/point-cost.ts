@@ -1,22 +1,8 @@
-export interface PointCostCommunityAmount {
-  postAmount: number;
-  commentAmount: number;
-  reactionAmount: number;
-}
-
-export interface PointCostPlatformAmount {
-  checkInAmount: number;
-  taskAmount: number;
-  referralAmount: number;
-}
-
-export interface PointCostRawDay {
-  date: string;
-  serviceAmount: number;
-  contentAmount: number;
-  communityAmount: PointCostCommunityAmount;
-  platformAmount: PointCostPlatformAmount;
-}
+export type {
+  PointCostCommunityAmount,
+  PointCostPlatformAmount,
+  PointCostRawDay,
+} from "../../shared/types/point-cost";
 
 export type PointCostCategoryKey =
   | "serviceAmount"

@@ -1,49 +1,12 @@
-import dayjs from 'dayjs'
 import type { PointCostRawDay } from '../../shared/types/point-cost'
+import dayjs from 'dayjs'
+import { isValidPointCostDate, pointCostColumns, toPointCostRawDay, type PointCostDbRow } from '../utils/point-cost'
 import { getSupabaseServerClient } from '../utils/supabase'
-
-interface PointCostDbRow {
-  date: string
-  service_amount: number
-  content_amount: number
-  post_amount: number
-  comment_amount: number
-  reaction_amount: number
-  check_in_amount: number
-  task_amount: number
-  referral_amount: number
-}
-
-const columns = 'date,service_amount,content_amount,post_amount,comment_amount,reaction_amount,check_in_amount,task_amount,referral_amount'
-
-function toPointCostRawDay(row: PointCostDbRow): PointCostRawDay {
-  return {
-    date: row.date,
-    serviceAmount: row.service_amount,
-    contentAmount: row.content_amount,
-    communityAmount: {
-      postAmount: row.post_amount,
-      commentAmount: row.comment_amount,
-      reactionAmount: row.reaction_amount,
-    },
-    platformAmount: {
-      checkInAmount: row.check_in_amount,
-      taskAmount: row.task_amount,
-      referralAmount: row.referral_amount,
-    },
-  }
-}
-
-function isValidDate(value: unknown): value is string {
-  return typeof value === 'string'
-    && /^\d{4}-\d{2}-\d{2}$/.test(value)
-    && dayjs(value).format('YYYY-MM-DD') === value
-}
 
 export default defineEventHandler(async (event): Promise<PointCostRawDay[]> => {
   const { startDate, endDate } = getQuery(event)
 
-  if (!isValidDate(startDate) || !isValidDate(endDate)) {
+  if (!isValidPointCostDate(startDate) || !isValidPointCostDate(endDate)) {
     throw createError({ status: 400, statusText: 'startDate and endDate must be valid YYYY-MM-DD dates' })
   }
   if (startDate > endDate) {
@@ -56,7 +19,7 @@ export default defineEventHandler(async (event): Promise<PointCostRawDay[]> => {
   try {
     const { data, error, count } = await getSupabaseServerClient()
       .from('point_cost_daily')
-      .select(columns, { count: 'exact' })
+      .select(pointCostColumns, { count: 'exact' })
       .gte('date', startDate)
       .lte('date', endDate)
       .order('date', { ascending: true })

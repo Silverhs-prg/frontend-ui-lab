@@ -7,6 +7,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     supabaseUrl: '',
     supabaseSecretKey: '',
+    apiWriteKey: '',
   },
 
   vuetify: {

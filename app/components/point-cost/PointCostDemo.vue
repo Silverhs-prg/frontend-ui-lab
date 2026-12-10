@@ -3,6 +3,7 @@ import dayjs from "dayjs";
 import DataTable from "./DataTable.vue";
 import DoughnutChart from "./DoughnutChart.vue";
 import LineChart from "./LineChart.vue";
+import PointCostEntryModal from "./PointCostEntryModal.vue";
 import { summarizePointCosts } from "../../utils/point-cost/summarize";
 import type { PointCostDateRange, PointCostRawDay } from "../../types/point-cost";
 
@@ -46,11 +47,19 @@ const pointCostDateError = computed(() => {
   return "";
 });
 const pointCostValidRange = computed(() => !pointCostDateError.value);
-const { data: pointCostApiDays, status: pointCostFetchStatus, error: pointCostFetchError } = await useFetch<PointCostRawDay[]>("/api/point-cost", {
+const { data: pointCostApiDays, status: pointCostFetchStatus, error: pointCostFetchError, refresh: refreshPointCosts } = await useFetch<PointCostRawDay[]>("/api/point-cost", {
   query: pointCostDateRange,
   enabled: pointCostValidRange,
   default: () => [],
 });
+const pointCostEntryOpen = ref(false);
+const pointCostSaveNote = ref("");
+const pointCostSaved = async () => {
+  await refreshPointCosts();
+  pointCostSaveNote.value = pointCostFetchError.value
+    ? "支出已儲存，但報表重新載入失敗，請重新整理頁面。"
+    : "支出已儲存，報表已重新載入。";
+};
 const pointCostDays = computed(() =>
   pointCostValidRange.value && pointCostFetchStatus.value === "success" ? pointCostApiDays.value ?? [] : []
 );
@@ -99,7 +108,9 @@ const pointCostDateNote = computed(() => {
               </div>
             </div>
           </div>
+          <v-btn class="point-cost-demo__add" color="#6ec93b" variant="flat" @click="pointCostSaveNote = ''; pointCostEntryOpen = true">新增支出</v-btn>
         </div>
+        <p v-if="pointCostSaveNote" class="point-cost-demo__date-note" role="status">{{ pointCostSaveNote }}</p>
         <p v-if="pointCostDateNote" class="point-cost-demo__date-note" role="status">{{ pointCostDateNote }}</p>
 
         <section class="point-cost-demo__line-panel" aria-labelledby="point-cost-line-title">
@@ -129,6 +140,7 @@ const pointCostDateNote = computed(() => {
         </section>
       </div>
     </div>
+    <PointCostEntryModal v-model="pointCostEntryOpen" @saved="pointCostSaved" />
   </section>
 </template>
 
@@ -144,6 +156,7 @@ const pointCostDateNote = computed(() => {
 .point-cost-demo__doughnut-panel { animation-delay: 140ms; }
 .point-cost-demo__controls { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; }
 .point-cost-demo__date-area { min-width: 0; }
+.point-cost-demo__add { margin-left: auto; flex: 0 0 auto; }
 .point-cost-demo__date-options { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; }
 .point-cost-demo__date-options :deep(.v-btn) { min-width: 0; padding-inline: 12px; font-weight: 500; }
 .point-cost-demo__date-options :deep(.v-btn[aria-pressed="true"]) { color: #183b14 !important; }

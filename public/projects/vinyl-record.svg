@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" role="img" aria-label="黑膠唱片展示頁預覽">
+  <rect width="1440" height="900" fill="#212121"/>
+  <g fill="#F3F0E8" font-family="Arial, sans-serif">
+    <text x="72" y="80" font-size="17" letter-spacing="4">PERSONAL MUSIC ARCHIVE</text>
+    <text x="72" y="270" font-size="108" font-weight="500">Records</text>
+    <text x="72" y="380" font-size="108" font-weight="500">for Everyday</text>
+    <text x="72" y="490" font-size="108" font-weight="500">Listening<tspan fill="#A43D38">.</tspan></text>
+    <text x="72" y="545" font-size="28">關於音樂、收藏，以及每一次聆聽。</text>
+  </g>
+  <circle cx="1260" cy="255" r="310" fill="#212121" stroke="#3A3A3A"/>
+  <g fill="none" stroke="#3A3A3A" stroke-width="2">
+    <circle cx="1260" cy="255" r="270"/>
+    <circle cx="1260" cy="255" r="230"/>
+    <circle cx="1260" cy="255" r="190"/>
+    <circle cx="1260" cy="255" r="150"/>
+  </g>
+  <circle cx="1260" cy="255" r="95" fill="#A43D38"/>
+  <circle cx="1260" cy="255" r="9" fill="#F3F0E8"/>
+  <rect y="620" width="1440" height="55" fill="#A43D38"/>
+  <text x="72" y="655" fill="#F3F0E8" font-family="Arial, sans-serif" font-size="18" letter-spacing="3">華語流行 ・ 台灣獨立 ・ 日本音樂 ・ 器樂配樂 ・ 古典 ・ 爵士</text>
+  <g font-family="Arial, sans-serif" font-size="20">
+    <text x="72" y="740" fill="#E0A19D" letter-spacing="3">THE SHELF</text>
+    <text x="72" y="793" fill="#F3F0E8" font-size="40">收藏架</text>
+    <rect x="360" y="710" width="110" height="175" rx="2" fill="#F3F0E8"/>
+    <rect x="482" y="750" width="110" height="135" rx="2" fill="#A43D38"/>
+    <rect x="604" y="695" width="110" height="190" rx="2" fill="#777B68"/>
+    <rect x="726" y="735" width="110" height="150" rx="2" fill="#D6D1C7"/>
+    <rect x="848" y="705" width="110" height="180" rx="2" fill="#F3F0E8"/>
+    <rect x="970" y="745" width="110" height="140" rx="2" fill="#A43D38"/>
+  </g>
+</svg>

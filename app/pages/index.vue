@@ -41,13 +41,16 @@
             </div>
           </NuxtLink>
 
-          <article class="landing-project-card landing-project-card--placeholder">
-            <div class="landing-project-card__preview">Dashboard Placeholder</div>
-            <div class="landing-project-card__content">
-              <span>Dashboard</span>
-              <h3>Coming Soon</h3>
+          <NuxtLink to="/vinyl-record" class="landing-project-card">
+            <div class="landing-project-card__preview">
+              <img src="/projects/vinyl-record.svg" alt="" width="1440" height="900" loading="lazy" decoding="async" />
             </div>
-          </article>
+            <div class="landing-project-card__content">
+              <span>Collection / Vinyl Records</span>
+              <h3>黑膠唱片展示</h3>
+              <p>以唱片架與編輯式排版呈現個人音樂收藏。</p>
+            </div>
+          </NuxtLink>
         </div>
       </div>
     </section>
@@ -198,10 +201,6 @@
   margin: 0;
   color: var(--site-text-muted);
   line-height: 1.5;
-}
-
-.landing-project-card--placeholder {
-  color: var(--site-text-muted);
 }
 
 @media (min-width: 768px) {

@@ -1,0 +1,4 @@
+interface:
+  display_name: "黑膠收藏建檔"
+  short_description: "整理黑膠資料與滿版封面，人工審查並回傳封面後產生新增 SQL"
+  default_prompt: "使用 $vinyl-intake 整理指定黑膠的待審資料並下載封面，等我確認資料並回傳已上傳的封面網址後再產生 SQL。"

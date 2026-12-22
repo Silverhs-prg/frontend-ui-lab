@@ -49,8 +49,8 @@ const genres = vinylGenres.map((genre, index) => ({
       </section>
 
       <div class="vinyl-genres" aria-label="收藏類型">
-        <span>華語流行 ・ 台灣獨立 ・ 日本音樂</span>
-        <span>器樂配樂 ・ 古典 ・ 爵士</span>
+        <span>華語流行 ・ 台灣獨立 ・ 日本音樂 ・ 西洋流行</span>
+        <span>動畫配樂 ・ 當代演奏 ・ 古典 ・ 爵士</span>
       </div>
 
       <section id="vinyl-shelf" class="vinyl-shelf" aria-labelledby="vinyl-shelf-title">

@@ -316,12 +316,26 @@
   --spine-text: var(--vinyl-cream);
 }
 
+.vinyl-shelf__spine--western-pop {
+  --spine-width: 116px;
+  --spine-height: 230px;
+  --spine-color: var(--vinyl-red-light);
+  --spine-text: var(--vinyl-charcoal);
+}
+
 .vinyl-shelf__spine--instrumental {
   --spine-width: 117px;
   --spine-height: 210px;
   --spine-color: var(--vinyl-gray);
   --spine-text: var(--vinyl-charcoal);
   --spine-rule-opacity: 0.4;
+}
+
+.vinyl-shelf__spine--contemporary {
+  --spine-width: 120px;
+  --spine-height: 235px;
+  --spine-color: var(--vinyl-olive);
+  --spine-text: var(--vinyl-cream);
 }
 
 .vinyl-shelf__spine--classical {
@@ -704,7 +718,7 @@
     justify-content: flex-start;
     gap: 0;
     height: 44px;
-    overflow: hidden;
+    overflow-x: auto;
     padding-inline: 24px;
     font-size: 12px;
     letter-spacing: 0.12em;
@@ -793,7 +807,9 @@
   .vinyl-shelf__spine--mandopop { --spine-width: 55px; --spine-height: 200px; }
   .vinyl-shelf__spine--indie { --spine-width: 52px; --spine-height: 150px; --spine-title-size: 15px; }
   .vinyl-shelf__spine--japan { --spine-width: 58px; --spine-height: 220px; }
+  .vinyl-shelf__spine--western-pop { --spine-width: 53px; --spine-height: 190px; }
   .vinyl-shelf__spine--instrumental { --spine-width: 54px; --spine-height: 170px; }
+  .vinyl-shelf__spine--contemporary { --spine-width: 56px; --spine-height: 200px; }
   .vinyl-shelf__spine--classical { --spine-width: 57px; --spine-height: 210px; }
   .vinyl-shelf__spine--jazz {
     --spine-width: 54px;

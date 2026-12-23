@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <g id="left-speaker">
+    <rect x="4" y="7" width="17" height="34" rx="2"/>
+    <circle cx="12.5" cy="15.5" r="3.1"/>
+    <circle cx="12.5" cy="29.5" r="5.9"/>
+    <circle cx="12.5" cy="29.5" r="1.8"/>
+  </g>
+  <g id="right-speaker">
+    <rect x="27" y="7" width="17" height="34" rx="2"/>
+    <circle cx="35.5" cy="15.5" r="3.1"/>
+    <circle cx="35.5" cy="29.5" r="5.9"/>
+    <circle cx="35.5" cy="29.5" r="1.8"/>
+  </g>
+</svg>

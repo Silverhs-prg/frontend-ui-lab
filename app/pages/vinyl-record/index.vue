@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import VinylDisc from "../../components/vinyl/VinylDisc.vue";
 import VinylLatestCollection from "../../components/vinyl/VinylLatestCollection.vue";
 import { vinylGenres } from "../../data/vinyl/genres";
 
@@ -28,18 +29,7 @@ const genres = vinylGenres.map((genre, index) => ({
   <div class="vinyl-home">
     <div class="vinyl-home__opening">
       <section class="vinyl-hero" aria-labelledby="vinyl-title">
-        <svg class="vinyl-hero__disc" viewBox="0 0 200 200" role="img" aria-label="黑膠唱片">
-          <circle cx="100" cy="100" r="98" fill="#212121" stroke="#3a3a3a" />
-          <g fill="none" stroke="#3a3a3a" stroke-width="0.8">
-            <circle cx="100" cy="100" r="88" />
-            <circle cx="100" cy="100" r="78" />
-            <circle cx="100" cy="100" r="68" />
-            <circle cx="100" cy="100" r="58" />
-            <circle cx="100" cy="100" r="48" />
-          </g>
-          <circle cx="100" cy="100" r="31" fill="#A43D38" />
-          <circle cx="100" cy="100" r="3" fill="#F3F0E8" />
-        </svg>
+        <VinylDisc class="vinyl-hero__disc" />
 
         <div class="vinyl-hero__content">
           <h1 id="vinyl-title">Records<br />for Everyday<br />Listening<span>.</span></h1>
@@ -61,11 +51,17 @@ const genres = vinylGenres.map((genre, index) => ({
         </div>
         <div class="vinyl-shelf__scroll" role="region" aria-label="收藏類型書背，可橫向捲動" tabindex="0">
           <div class="vinyl-shelf__spines">
-            <div v-for="genre in genres" :key="genre.name" class="vinyl-shelf__spine" :class="genre.className">
+            <NuxtLink
+              v-for="genre in genres"
+              :key="genre.name"
+              :to="{ path: '/vinyl-record/shelf', query: { genre: genre.name } }"
+              class="vinyl-shelf__spine"
+              :class="genre.className"
+            >
               <span class="vinyl-shelf__number">{{ genre.number }}</span>
               <span class="vinyl-shelf__title">{{ genre.name }}</span>
               <span class="vinyl-shelf__english">{{ genre.english }}</span>
-            </div>
+            </NuxtLink>
           </div>
         </div>
       </section>

@@ -1,3 +1,13 @@
+export interface VinylCatalogRecord {
+  id: number;
+  title: string;
+  artists: string[];
+  year: number;
+  genres: string[];
+  coverSrc: string;
+  note: string | null;
+}
+
 export interface VinylNewestRecord {
   id: number;
   title: string;

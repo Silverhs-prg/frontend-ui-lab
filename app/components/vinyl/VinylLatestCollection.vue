@@ -59,10 +59,10 @@ const recentRecords = computed(() => newestRecords.value?.slice(1) ?? []);
             </li>
           </ol>
 
-          <div class="vinyl-latest__view-all">
+          <NuxtLink to="/vinyl-record/shelf" class="vinyl-latest__view-all">
             <span>瀏覽所有收藏</span>
             <span>VIEW ALL RECORDS</span>
-          </div>
+          </NuxtLink>
         </div>
       </div>
     </div>
